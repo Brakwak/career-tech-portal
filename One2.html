@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Technology | Sir_Eben_Teaches</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+ <style>
+   nav {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      background:rgba(25, 22, 68, 0.25);
+      backdrop-filter: blur(14px);
+      padding: 12px 24px;
+      border-radius: 12px;
+      display: flex;
+      gap: 20px;
+      font-weight: 600;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #1e40af, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeInDown 1s ease-out;
+  }   
+  
+      .logo-badge {
+    position: absolute;
+    top: -50px;
+    left: -4px;
+    z-index: 1;
+    padding: 6px;
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+  }
+
+  .logo-badge img {
+    width: 180px;
+    height: auto;
+    display: block;
+  }
+  #dictionary-container {
+  position: fixed;
+  top: 70px; /* Adjust as needed */
+  right: 20px;
+  width: 300px;
+  padding: 10px;
+  background-color:rgb(200, 247, 124);
+  border-radius: 50px;
+  box-shadow: rgb(250, 250, 247);
+  z-index: 1000;
+}
+
+#dictionary-container input,
+#dictionary-container button {
+  width: 100%;
+  margin-bottom: 5px;
+  padding: 5px;
+  font-size: 16px;
+  border-radius: 10px;
+}
+
+#result {
+  background: #fdfdfb;
+  padding: 5px;
+  border-radius: 10px;
+}
+    .quiz {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .quiz button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .quiz .reset-btn {
+      background: #f44336;
+      margin-left: 10px;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .progress-container {
+      margin-top: 15px;
+      background: #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 20px;
+      width: 100%;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #4CAF50;
+      text-align: center;
+      color: white;
+      line-height: 20px;
+      font-size: 12px;
+      transition: width 1s ease-in-out;
+    }
+
+    #popup {
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      z-index: 999;
+      display: none;
+      max-width: 300px;
+      text-align: center;
+    }
+
+    #popup button {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+</style>
+<body>
+  <div id="dictionary-container">
+    <h2> Dictionary</h2>
+    <input type="text" id="wordInput" placeholder="Enter a word..." />
+    <button onclick="lookupWord()">Search</button>
+    <div id="result"></div>
+  </div>
+  <div id="popup">
+    <p id="factText">Did You Know?</p>
+    <button onclick="document.getElementById('popup').style.display='none'">Got it!</button>
+  </div>
+  
+  
+  
+  
+ 
+    
+  <div class="logo-badge">
+      <img src="graduation-hat.png" alt="Sir_Eben_Teaches Logo" />
+    </div>
+  
+<nav>
+  <a href="index.html">Home</a>
+  <a href="Basic7firstterm.html">Choose a Strand</a>
+  <a href="quiz.html">Quiz</a>
+</nav>
+
+<header>
+  <h1>Compliant Materials</h1>
+
+</header>
+
+
+  <section style="background: linear-gradient(to right, #fefce8, #f0fdf4); border-radius: 24px; box-shadow: 0 6px 12px rgba(0,0,0,0.08); padding: 2rem; margin-top: 2rem; font-family: 'Segoe UI', sans-serif; color: #1f2937; line-height: 1.7;">
+ 
+  <p> There are certain materials that help in the work or activities in workshops or building sites. <em>In this lesson, we will study the varieties and types of compliant materials.</em> <b>A compliant material is a material that has recognised, predictable and consistent properties.</b></p>
+  
+  
+
+  <hr style="margin: 2rem 0; border: none; height: 4px; background: linear-gradient(to right, #16a34a, #3b82f6); border-radius: 2px;" />
+
+  <h3 style="color:#1e40af;"> Varieties Of Compliant Materials</h3>
+  <ul style="margin-left: 1rem;">
+    <li>Paper</li>
+    <li>Card</li>
+    <li>Fabric or Textile</li>
+    <li>Holograms</li>
+  </ul>
+
+  <h3 style="color:#1e40af;">PAPER</h3>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Paper_sheet.jpg/640px-Paper_sheet.jpg" alt="Paper">
+  <p>
+    A paper is a thin sheet of material made from the pulp of wood or other fibrous substancces that is used for writing, dtawing or painting, or as a wrapping material.</p>
+  
+  <strong>TYPES OF PAPER</strong>
+  <ul>
+    <li><u><b>Photocopy Paper:</b></u>  This is a type of paper prepared for the writing of advertising copy or newspaper copy which usually has guidelines to indicate margins and the number of spaces per line. </li>
+    <li><b><u>Construction Paper:</u></b> Construction paper is a type of thick-coloured paper used for making models, designs and other craftwork.</li>
+    <li><b><u>Layout Paper:</u></b> Layout paper is a simple product with a wide range of uses, whose semitransparent characteristics make it ideal for sketching ideas and picturing the final product before committing to the canvas </li>
+  </ul>
+  
+
+  <h3 style="color:#1e40af;"> Card</h3>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Paper_sheet.jpg/640px-Paper_sheet.jpg" alt="Card">
+  <p>
+    A card is a small piece of stiff paper with information printed on it, such as a person's job title, business address and telepphone number.
+  </p>
+  <strong>TYPES OF CARDS</strong>
+  <ol style="margin-left: 1.2rem;">
+    <li><u><b>A Solid Whiteboard:</b></u> Solid whiteboards is a top quality cardboard made from quality bleached wood pulp, which is the best card for printing on to and is used for hard-backed books and more expensive items. </li>
+    <li><u><b>Corrugated Cardboard:</b></u> Corrugated cardboard is usually made of three different layers, the two outer layers having a smooth surface while the central inner layer is corrugated.</li>
+    <li><u><b>Lamination: </b></u>A laminate is an additional layer of plastic placed over a printed image, sealing and protecting it from damage.</li>
+    
+  </ol>
+ 
+
+  <h3 style="color:#1e40af;">Fabric or Textile</h3>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Fabric_samples.jpg/640px-Fabric_samples.jpg" alt="Fabric">
+  <p>
+    
+    Fabric is a cloth or other material produced by weaving cotton, nylon, wool, silk or other threads together.
+  
+  </p>
+  
+  <strong>TYPES OF TEXTILES OR FABRIC</strong>
+  <ol style="margin-left: 1.2rem;">
+    <li><u><b>Cotton:</b></u> Cotton is a natural, soft fibre that grows with the seeds of the cotton plant and can be spun into cotton thread to producw cloth. </li>
+    <li><u><b>Nylon:</b></u> Nylon is a strong material that is made from a chemical process, and it is used for making clothes, ropes and other products.</li>
+    <li><u><b>Linen: </b></u>Linen is a textile made from the fibres of the flax plant and is used to make clothes, sheets and tablecloths.</li>
+    
+  </ol>
+
+
+  <h3 style="color:#1e40af;"> HOLOGRAMS</h3>
+  <img src="https://via.placeholder.com/640x480.png?text=Hologram" alt="Hologram">
+  <p>
+    A hologram is a photograph technique that records the light scattered from an object and then presents in a way that it appears three-dimensional.
+  </p>
+  <strong>TYPES OF HOLOGRAMS</strong>
+  <ul>
+    <li><u><b>Hologram of Reflection:</b></u>A reflection holo is an additional layer of plastic placed over a printed image, sealing and protecting it; frogram is a special category of hologram that is visible using what is often referred to as white light. </li>
+    <li><u><b>Hologram of Transmission:</b></u> Transmission holograms are those that illuminated from the back side of the film and can either be spectral colour or a single colour.</li>
+    <li><u><b>Hologram Hybrid: </b></u>Hybrid holograms are hybrid reflection holograms made using the diffractive structures or gratings of a holographic object such as transmission  hologram or holographic optical element.</li>
+  </ul>
+
+ 
+
+  <h3 style="color:#1e40af;"> Recommended Videos</h3>
+  <ul style="margin-left: 1rem;">
+    <li><a href="https://www.youtube.com/watch?v=3vJzYdGxPjY" target="_blank" style="text-decoration:none; color:red; font-weight:600;">How Paper is Made</a></li>
+    <li><a href="https://www.youtube.com/watch?v=KZJ5lGJdZzQ" target="_blank" style="text-decoration:none; color:red; font-weight:600;">Cardboard Production</a></li>
+    <li><a href="https://www.youtube.com/watch?v=U5rPzU0xKjY" target="_blank" style="text-decoration:none; color:red; font-weight:600;">Fabric Manufacturing</a></li>
+    <li><a href="https://www.youtube.com/watch?v=QVi-K6xwC0Q" target="_blank" style="text-decoration:none; color:red; font-weight:600;">The Science of Holograms</a></li>
+  </ul>
+ 
+  <blockquote style="font-style: italic; background: rgba(112, 207, 117, 0.3); border-left: 4px solid #1e40af; padding: 1rem; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-top: 2rem; color: #333;">
+    “To comply means to conform or respond. Make it part of you and make positive impact. Hacer un impacto” — Sir Eben
+  </blockquote>
+</section>
+
+<section style="background:#fff7ed; border-radius:20px; padding:2rem; box-shadow:0 6px 12px rgba(0,0,0,0.1); margin-top:2rem;">
+  <h2 style="color:#1e40af;"> Test Yourself</h2>
+  <form id="hygieneQuizForm"></form>
+  <div id="hygieneScore"></div>
+</section>
+
+<script>
+const quizData = [
+  {
+    q: "A material manufactured from thin sheeets in the form of a pulp is referred to as.....?",
+    options: ["Chop box", "Paper", "Metal", "Wood"],
+    answer: 2
+  },
+  {
+    q: " Which material is made from plant fibers like cotton and flax?",
+    options: ["Fabric", "Paper", "Cardboard", "Hologram"],
+    answer: 1
+  },
+  {
+    q: "What should you do if you feel sick while working in food service?",
+    options: ["Keep working as long as no one sees", "Tell an adult or your manager and rest", "Just wear gloves to hide it", "Take medicine and continue working"],
+    answer: 1
+  },
+  {
+    q: "Why shouldn’t food handlers wear rings or watches?",
+    options: ["They might scratch the table", "They can hide bacteria and fall into food", "People might get jealous", "They are uncomfortable"],
+    answer: 1
+  },
+  {
+    q: "How long should you rub your hands with soap while washing?",
+    options: ["5 seconds", "10 seconds", "20 seconds", "30 seconds"],
+    answer: 2
+  },
+  {
+    q: "What type of bandage should you use to cover a wound while cooking?",
+    options: ["A bright waterproof bandage", "A regular cloth bandage", "No bandage is needed", "A transparent bandage"],
+    answer: 0
+  },
+  {
+    q: "What should you do after sneezing while cooking?",
+    options: ["Continue cooking immediately", "Wash your hands thoroughly", "Wipe your hands on your apron", "Use a tissue and keep cooking"],
+    answer: 1
+  },
+  {
+    q: "Why is it important to tie back long hair while cooking?",
+    options: ["To look professional", "To prevent hair from falling into food", "To avoid getting hair wet", "To keep hair clean"],
+    answer: 1
+  },
+  {
+    q: "What is the first step in proper handwashing?",
+    options: ["Apply soap", "Rinse hands with water", "Wet hands with clean water", "Dry hands with a towel"],
+    answer: 2
+  },
+  {
+    q: "What should you do if you drop a utensil on the floor while cooking?",
+    options: ["Pick it up and continue using it", "Wash it thoroughly before using it again", "Wipe it with a cloth and use it", "Leave it on the floor"],
+    answer: 1
+  },
+  {
+    q: "Why is it important to wear clean aprons while cooking?",
+    options: ["To look professional", "To protect your clothes", "To prevent transferring dirt and bacteria to food", "To keep warm"],
+    answer: 2
+  },
+  {
+    q: "What should you do if you accidentally cut yourself while cooking?",
+    options: ["Ignore it and continue cooking", "Wash the wound, cover it with a bandage, and wear gloves", "Wipe the blood and keep cooking", "Ask someone else to cook for you"],
+    answer: 1
+  },
+  {
+    q: "What is the best way to dry your hands after washing them?",
+    options: ["Use a clean towel", "Shake them in the air", "Wipe them on your clothes", "Use a paper towel and reuse it"],
+    answer: 0
+  },
+  {
+    q: "Why should you avoid chewing gum while cooking?",
+    options: ["It looks unprofessional", "It can fall into the food", "It makes you less focused", "It is not allowed in the kitchen"],
+    answer: 1
+  },
+  {
+    q: "What should you do if you see someone not following hygiene rules in the kitchen?",
+    options: ["Ignore them", "Politely remind them of the rules", "Report them immediately", "Join them in breaking the rules"],
+    answer: 1
+  }
+];
+
+const quizForm = document.getElementById("hygieneQuizForm");
+const quizScore = document.getElementById("hygieneScore");
+
+quizData.forEach((item, i) => {
+  const block = document.createElement("div");
+  block.innerHTML = `<p><strong>${i + 1}. ${item.q}</strong></p>`;
+  item.options.forEach((opt, j) => {
+    block.innerHTML += `
+      <label>
+        <input type="radio" name="q${i}" value="${j}" /> ${opt}
+      </label><br/>`;
+  });
+  quizForm.appendChild(block);
+});
+
+const submitBtn = document.createElement("button");
+submitBtn.textContent = "Submit Quiz";
+submitBtn.style.cssText = "margin-top:1rem; background:#f59e0b; color:white; border:none; padding:0.5rem 1rem; border-radius:6px;";
+submitBtn.addEventListener("click", function(e) {
+  e.preventDefault();
+  let score = 0;
+  quizData.forEach((item, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    if (selected && parseInt(selected.value) === item.answer) score++;
+  });
+  quizScore.innerHTML = `<div class="quiz-result"> You scored ${score} out of ${quizData.length}. ${score === quizData.length ? "You’re a Hygiene Hero! " : "Keep practicing.Hygiene saves lives!"}</div>`;
+});
+quizForm.appendChild(submitBtn);
+const facts = [
+      "Paper can be recycled up to 7 times before it becomes too weak.",
+      "Cardboard was first used in China in the 15th century for packaging.",
+      "Cotton fabric is breathable and absorbs sweat, making it comfortable in hot weather.",
+      "Holograms on banknotes help prevent counterfeiting.",
+      "Linen fabric is made from the flax plant and is one of the oldest textiles in the world.",
+      "Fabric is used in clothing, upholstery, and even architecture.",
+      "Cardboard is lightweight yet strong—ideal for model making and packaging.",
+      "Ancient Egyptians used papyrus, an early form of paper."
+    ];
+
+    function showPopup() {
+      let randomFact = facts[Math.floor(Math.random() * facts.length)];
+      document.getElementById("factText").innerText = randomFact;
+      document.getElementById("popup").style.display = "block";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+
+    function checkAnswers() {
+      let score = 0;
+      let total = 3;
+      let answers = { q1: "b", q2: "a", q3: "d" };
+
+      document.querySelectorAll("label").forEach(label => {
+        label.style.fontWeight = "normal";
+        label.style.color = "black";
+      });
+
+      for (let q in answers) {
+        let radios = document.getElementsByName(q);
+        for (let radio of radios) {
+          if (radio.checked && radio.value === answers[q]) {
+            score++;
+            radio.parentElement.style.color = "green";
+            radio.parentElement.style.fontWeight = "bold";
+          } else if (radio.checked) {
+            radio.parentElement.style.color = "red";
+          }
+        }
+      }
+
+      document.getElementById("result").innerHTML =
+        "✅ You scored " + score + " out of " + total;
+      showBadge(score);
+
+      let percentage = (score / total) * 100;
+      let progressBar = document.getElementById("progressBar");
+      progressBar.style.width = percentage + "%";
+      progressBar.textContent = Math.round(percentage) + "%";
+
+      if (percentage < 40) {
+        progressBar.style.background = "#f44336";
+      } else if (percentage < 70) {
+        progressBar.style.background = "#ff9800";
+      } else {
+        progressBar.style.background = "#4CAF50";
+      }
+    }
+
+    function showBadge(score) {
+      let badge = "";
+      if (score === 3) badge = "🏅 Master of Materials!";
+      else if (score === 2) badge = "🎖️ Almost There!";
+      else badge = "📘 Keep Learning!";
+      document.getElementById("result").innerHTML += "<br>" + badge;
+    }
+
+    function resetQuiz() {
+      document.getElementById("quizForm").reset();
+      document.getElementById("result").innerHTML = "";
+      let progressBar = document.getElementById("progressBar");
+      progressBar.style.width = "0%";
+      progressBar.textContent = "0%";
+      progressBar.style.background = "#4CAF50";
+    }
+
+    window.onload = showPopup;
+</script>
+</body>
+</html

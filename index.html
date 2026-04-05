@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Technology | Sir_Eben_Teaches</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #f3f4f6;
+      --accent: #1e40af;
+      --text: #1f2937;
+      --glass: rgba(255, 255, 255, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to right, #e0f2fe, #fef3c7);
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Glowing background pulse */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, #fde68a 0%, transparent 70%);
+      animation: pulseGlow 8s ease infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.1); opacity: 0.6; }
+    }
+
+    nav {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      padding: 12px 24px;
+      border-radius: 12px;
+      display: flex;
+      gap: 20px;
+      font-weight: 600;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      text-align: center;
+      padding: 6rem 1rem 3rem;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #1e40af, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    header p {
+      font-size: 15px;
+      max-width: 1000px;
+      margin: 12px auto;
+      animation: fadeInUp 3s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .strands {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 3rem 2rem;
+    }
+
+    .strand {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      padding: 2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .strand:hover {
+      transform: perspective(1000px) rotateY(2deg);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    }
+
+    .strand h2 {
+      font-size: 1.4rem;
+      background: linear-gradient(90deg, #1e40af, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .strand p {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    section.grade-select {
+      padding: 3rem 2rem;
+      background: #ddf792;
+      text-align: center;
+    }
+
+    section.grade-select h2 {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    section.grade-select p {
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .grade-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .grade-buttons a {
+      background: #1e40af;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .grade-buttons a:hover {
+      background: #f59e0b;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      padding: 2rem;
+      color: #777;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        top: 10px;
+        right: 10px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      header h1 {
+        font-size: 2.3rem;
+      }
+    }
+    .logo-badge {
+      position: absolute;
+      top: -50px;
+      left: -4px;
+      z-index: 1;
+      padding: 6px;
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+    }
+
+    .logo-badge img {
+      width: 180px;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🎓 Logo Badge -->
+  <div class="logo-badge">
+    <img src="graduation-hat.png" alt="Sir_Eben_Teaches Logo" />
+  </div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="Courses.html">Courses</a>
+    <a href="About.html">About</a>
+    <a href="login .html">Login</a>
+  </nav>
+
+  <header>
+    <h1>Career Technology</h1>
+    <p>Career Technology (CT), is one of the CommonCore Programmes (CCP) learning areas, which encompasses Home Economics and Pre-Technical Skills with the aim of making the learning areas more achievement-focused and attractive to learners.</p>
+    <p>Explore the world of hands-on learning, design thinking, and entrepreneurial skills for a future-ready generation.</p>
+    <p>The following are the 5 pillars of Career Technology.</p>
+    <p><b>SCROLL DOWN AND LEARN MORE</b></p>
+  </header>
+
+  <div class="strands">
+    <div class="strand">
+      <h2>🧼 Health & Safety</h2>
+      <p>Learn personal hygiene, food safety, and environmental health practices to live a healthy and quality life.</p>
+    </div>
+    <div class="strand">
+      <h2>🧵 Materials for Production</h2>
+      <p>Discover compliant, resistant, and smart materials used in crafting, building, and food preparation.</p>
+    </div>
+    <div class="strand">
+      <h2>🔧 Tools & Processes</h2>
+      <p>Master measuring, cutting, assembling, and finishing techniques across various trades and disciplines.</p>
+    </div>
+    <div class="strand">
+      <h2>⚙️ Technology</h2>
+      <p>Explore simple structures, mechanisms, and electronic systems that power modern innovations.</p>
+    </div>
+    <div class="strand">
+      <h2>🎨 Designing & Making</h2>
+      <p>Communicate ideas, plan, and build artefacts using design principles and practical skills.</p>
+    </div>
+    <div class="strand">
+      <h2>💼 Entrepreneurial Skills</h2>
+      <p>Identify career pathways, start small businesses, and develop the mindset for lifelong success.</p>
+    </div>
+  </div>
+
+  <section class="grade-select">
+    <h2>Start Learning By Grade</h2>
+    <p>Whether you're just beginning or building on foundational skills, select your grade to explore engaging lessons and hands-on activities customized for your level.</p>
+    <div class="grade-buttons">
+      <a href="Basic7firstterm.html">Grade 7</a>
+      <a href="Basic8firstterm.html">Grade 8</a>
+      <a href="Basic9firstterm.html">Grade 9</a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Sir_Eben_Teaches — Empowering learners through Career Technology
+  </footer>
+</body>
+</html>

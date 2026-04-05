@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sir_Eben_teaches: Compliant Materials Quiz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      padding: 20px;
+    }
+    .quiz-container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 900px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    .logo {
+      width: 60px;
+      height: auto;
+      margin-right: 15px;
+    }
+    h1 {
+      color: #333;
+      font-size: 1.8em;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin: 5px 0;
+    }
+    button {
+      background: #0078D7;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #005a9e;
+    }
+    #results {
+      margin-top: 20px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .logo-badge {
+      position: absolute;
+      top: -50px;
+      left: -4px;
+      z-index: 1;
+      padding: 6px;
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+    }
+
+    .logo-badge img {
+      width: 180px;
+      height: auto;
+      display: block;
+    }
+    nav {
+      position: fixed;
+      top: 50px;
+      right: 230px;
+      background: rgb(179, 218, 122);
+      backdrop-filter: blur(14px);
+      padding: 12px 24px;
+      border-radius: 12px;
+      display: flex;
+      gap: 20px;
+      font-weight: 600;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+     <nav>
+    <a href="index.html">Home</a>
+    <a href="Courses.html">Courses</a>
+    <a href="About.html">Contact</a>
+    
+  </nav>
+  <div class="quiz-container">
+    <div class="header">
+      <img src="graduation-hat.png" alt="Sir_Eben_teaches Logo" class="logo">
+      <h1>Compliant Materials Quiz</h1>
+    </div>
+    <div id="quiz"></div>
+    <button id="submit">Submit Answers</button>
+    <div id="results"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      { question: "Which property of paper makes it suitable for origami?", options: ["Flexibility", "Transparency", "Rigidity", "Elasticity"], answer: 0 },
+      { question: "Why is cardboard commonly used for packaging?", options: ["It is highly elastic", "It is stiff and lightweight", "It is transparent", "It is magnetic"], answer: 1 },
+      { question: "Which property of fabric makes it comfortable for clothing?", options: ["Rigidity", "Opacity", "Flexibility and softness", "Conductivity"], answer: 2 },
+      { question: "What makes paper a compliant material?", options: ["Its ability to bend without breaking", "Its resistance to heat", "Its magnetic properties", "Its high tensile strength"], answer: 0 },
+      { question: "Which material is most suitable for making a foldable model?", options: ["Cardboard", "Glass", "Metal sheet", "Plastic bottle"], answer: 0 },
+      { question: "Which property of fabric allows it to be sewn easily?", options: ["Flexibility", "Rigidity", "Porosity", "Transparency"], answer: 0 },
+      { question: "Why is paper used in arts and crafts?", options: ["It is easy to cut and fold", "It is heavy", "It is magnetic", "It is waterproof"], answer: 0 },
+      { question: "Which property of cardboard helps it protect items during shipping?", options: ["Transparency", "Elasticity", "Conductivity", "Rigidity"], answer: 3 },
+      { question: "What makes fabric suitable for upholstery?", options: ["Flexibility and durability", "Rigidity", "Transparency", "Magnetism"], answer: 0 },
+      { question: "Which property of paper allows it to be used for printing?", options: ["Flexibility", "Opacity", "Porosity", "Smooth surface"], answer: 3 },
+      { question: "Why is cardboard preferred for model making?", options: ["It is flexible and strong", "It is waterproof", "It is transparent", "It is magnetic"], answer: 0 },
+      { question: "Which property of fabric makes it breathable?", options: ["Opacity", "Rigidity", "Porosity", "Elasticity"], answer: 2 },
+      { question: "What makes paper recyclable?", options: ["Its elasticity", "Its organic composition", "Its magnetic properties", "Its rigidity"], answer: 1 },
+      { question: "Why is fabric used in making soft toys?", options: ["It is transparent", "It is soft and flexible", "It is magnetic", "It is rigid"], answer: 1 },
+      { question: "Which property of cardboard allows it to be layered for strength?", options: ["Corrugation", "Elasticity", "Transparency", "Porosity"], answer: 0 },
+      { question: "Which property of fabric makes it suitable for making curtains?", options: ["Opacity", "Rigidity", "Porosity", "Transparency"], answer: 0 },
+      { question: "Why is corrugated cardboard stronger than flat cardboard?", options: ["It is heavier", "It has magnetic layers", "It contains air pockets and ridges", "It is waterproof"], answer: 2 },
+      { question: "Which property of paper makes it suitable for writing?", options: ["Transparency", "Elasticity", "Smooth surface", "Rigidity"], answer: 2 },
+      { question: "What makes fabric a compliant material?", options: ["Its transparency", "Its stiffness", "Its flexibility and ability to conform to shapes", "Its ability to conduct electricity"], answer: 2 },
+      { question: "Which property of cardboard makes it reusable for storage?", options: ["Rigidity and durability", "Transparency", "Porosity", "Elasticity"], answer: 0 },
+      { question: "Why is fabric used in making bags?", options: ["It is flexible and strong", "It is waterproof and elastic", "It is rigid and magnetic", "It is transparent and soft"], answer: 0 },
+      { question: "Which property of paper allows it to be folded into shapes?", options: ["Rigidity", "Flexibility", "Elasticity", "Porosity"], answer: 1 },
+      { question: "What makes cardboard suitable for building prototypes?", options: ["Its transparency", "Its elasticity", "Its magnetic properties", "Its stiffness and ease of cutting"], answer: 3 },
+      { question: "Which property of fabric helps regulate body temperature?", options: ["Elasticity", "Porosity", "Opacity", "Rigidity"], answer: 1 },
+      { question: "Why is paper used for packaging fragile items?", options: ["It is waterproof", "It is rigid", "It is magnetic", "It is flexible and cushioning"], answer: 3 },
+      { question: "Which property of cardboard makes it suitable for stacking?", options: ["Porosity", "Transparency", "Rigidity", "Elasticity"], answer: 2 },
+      { question: "Why is fabric used in sportswear?", options: ["It is stiff and waterproof", "It is transparent and magnetic", "It is rigid and heavy", "It is breathable and flexible"], answer: 3 },
+      { question: "What makes paper suitable for drawing?", options: ["Its elasticity", "Its smooth and absorbent surface", "Its rigidity", "Its porosity"], answer: 1 },
+      { question: "Which property of cardboard makes it eco-friendly?", options: ["Its magnetic nature", "Its opacity", "Its recyclability", "Its ability to conduct electricity"], answer: 2 },
+      { question: "Why is fabric used in making furniture covers?", options: ["It is flexible and washable", "It is rigid and magnetic", "It is transparent and elastic", "It is stiff and waterproof"], answer: 0 }
+    ];
+
+    const quizContainer = document.getElementById("quiz");
+    const resultsContainer = document.getElementById("results");
+    const submitButton = document.getElementById("submit");
+
+    function buildQuiz() {
+      const output = quizData.map((q, index) => {
+        const options = q.options.map((option, i) =>
+          `<label>
+            <input type="radio" name="question${index}" value="${i}">
+            ${option}
+          </label>`
+        ).join("");
+        return `<div class="question"><strong>${index + 1}. ${q.question}</strong><br>${options}</div>`;
+      });
+      quizContainer.innerHTML = output.join("");
+    }
+
+    function showResults() {
+      let score = 0;
+      quizData.forEach((q, index) => {
+        const selected = document.querySelector(`input[name=question${index}]:checked`);
+        if (selected && parseInt(selected.value) === q.answer) {
+          score++;
+        }
+      });
+      resultsContainer.innerHTML = `You scored ${score} out of ${quizData.length}`;
+    }
+
+    buildQuiz();
+    submitButton.addEventListener("click", showResults);
+  </script>

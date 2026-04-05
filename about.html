@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About</title>
+  <style>
+    :root {
+      --accent: #1e40af;
+      --text: #1f2937;
+      --glass: rgba(255, 255, 255, 0.8);
+      --background: linear-gradient(to right, #e0f2fe, #fef3c7);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--background);
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, #fde68a 0%, transparent 70%);
+      animation: pulseGlow 8s ease infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.1); opacity: 0.6; }
+    }
+
+    nav {
+      position: fixed;
+      top: 20px;
+      right: 40px;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(14px);
+      padding: 12px 24px;
+      border-radius: 12px;
+      display: flex;
+      gap: 20px;
+      font-weight: 600;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #1e40af, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    section {
+      background-color: var(--glass);
+      border-radius: 24px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    section p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .member blockquote {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  background: rgba(7, 241, 77, 0.3);
+  border-left: 4px solid #1e40af;
+  padding: 0rem;
+  border-radius: 6px;
+  color: #333;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+
+    .contact-buttons {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .contact-buttons .btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .btn.call {
+      background-color: #0077b6;
+    }
+
+    .btn.whatsapp {
+      background-color: #25D366;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #555;
+      padding: 2rem;
+      background-color: rgba(255,255,255,0.2);
+    }
+
+    
+
+     
+    
+    .logo-badge {
+      position: absolute;
+      top: -50px;
+      left: -4px;
+      z-index: 1;
+      padding: 6px;
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+    }
+
+    .logo-badge img {
+      width: 180px;
+      height: auto;
+      display: block;
+    }
+    .ceo-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.member img {
+  width: 160px;
+  height: auto;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+.member img:hover {
+  transform: scale(1.05);
+}
+
+
+.bio-text {
+  flex: 1;
+  min-width: 250px;
+}
+
+.bio-text h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.bio-text p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.bio-text blockquote {
+  font-style: italic;
+  background: rgba(255,255,255,0.3);
+  border-left: 4px solid #1e40af;
+  padding: 1rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.ceo-profile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.ceo-photo {
+  width: 180px;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.bio-text {
+  flex: 1;
+  min-width: 250px;
+}
+
+.bio-text h3 {
+  margin-top: 0;
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+.bio-text p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.bio-text blockquote {
+  font-style: italic;
+  background: rgba(80, 219, 80, 0.3);
+  border-left: 4px solid #1e40af;
+  padding: 1rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+  </style>
+</head>
+<body>
+    
+    <div class="logo-badge">
+        <img src="graduation-hat.png" alt="Sir_Eben_Teaches Logo" />
+      </div>
+    
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Courses.html">Learn</a>
+    <a href="quiz.html">Quiz</a>
+  </nav>
+
+  <header>
+    <h1>About</h1>
+  </header>
+
+  <main>
+    <section class="about">
+      <h2>Mission</h2>
+      <p>
+        Our mission is to provide high-quality education and resources that inspire individuals to treat Career Technology not just as a subject, but as a daily tool for growth and guidance. We foster a community passionate about learning and personal development.
+      </p>
+    </section>
+
+    <section class="about">
+      <h2>Vision</h2>
+      <p>Our goal is to help learners thrive in an engaging, supportive, and skill-building environment.</p>
+      <ul>
+        <li><b> Cool Lessons:</b> Interactive videos, quizzes, and activities</li>
+        <li><b> Mentor Help:</b> Support from experienced educators</li>
+        <li><b> Skill-Building Tools:</b> Critical thinking, creativity, and problem-solving</li>
+        <li><b> Showcase Your Work:</b> Display projects and receive feedback</li>
+      </ul>
+    </section>
+
+    <section class="about">
+      <h2>Our Promises</h2>
+      <p>
+        <b> Make Learning Fun:</b> We blend education with joy and engagement.<br>
+        <b> Help You Grow:</b> Building confidence and capability.<br>
+        <b> Prepare You for Success:</b> Equipping you with skills to excel.
+      </p>
+    </section>
+    <section class="about">
+        <h2> Meet the CEO</h2>
+        <div class="ceo-profile">
+          <img src="gg.jpg" alt="Portrait of Sir Eben" class="ceo-photo" />
+          <div class="bio-text">
+            <h3>Sir Eben</h3>
+            <p><em> <b>•Visionary Educator</b> <b>• Creative Technologist </b> <b>• Learner Advocate</b></em></p>
+            <p>
+              Sir Eben is a forward-thinking educator whose passion for learning and digital design is deeply rooted in his Ghanaian heritage. With an eye for polished visuals and a heart for student success, he launched <strong>Sir_Eben Teaches</strong> to transform Career Technology into a powerful, everyday life skill. This platform isn't just a collection of pages.It's a movement driven by creativity, accessibility, and the courage to lead with purpose.
+            </p>
+            <blockquote>
+              "I believe education should empower the learner to think boldly, design beautifully, and grow confidently."
+            </blockquote>
+          </div>
+        </div>
+      </section>
+      
+      
+    <section class="history">
+      <h2>History</h2>
+      <p>On Tuesday, 13th November 2024, Sir_Eben Teaches was created to redefine how learners engage with Career Technology in everyday life.</p>
+    </section>
+
+    <section class="contact-buttons">
+      <h2>Get in Touch</h2>
+      <a href="tel:+233597451028" class="btn call">📞 Call Me</a>
+      <a href="https://wa.me/233597451028" class="btn whatsapp">💬 Message on WhatsApp</a>
+    </section>
+  </main>
+

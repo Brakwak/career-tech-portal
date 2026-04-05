@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>COMPLIANT MATERIALS</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+      background: #fff;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 2px solid #0078D7;
+    }
+    .logo-badge {
+      position: absolute;
+      top: -50px;
+      left: -4px;
+      z-index: 1;
+      padding: 6px;
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+    }
+    .logo {
+      width: 60px;
+      margin-right: 15px;
+    }
+    h1 {
+      font-size: 2em;
+      color: #0078D7;
+    }
+    .section {
+      margin-top: 30px;
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    a.button {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #0078D7;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    a.button:hover {
+      background: #005a9e;
+    }
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.9em;
+      color: #666;
+      padding-bottom: 20px;
+    }
+    footer {
+      text-align: center;
+      font-size: 14px;
+      padding: 2rem;
+      color: #777;
+    }
+
+  #dictionary-container {
+  position: fixed;
+  top: 200px; /* Adjust as needed */
+  right: 170px;
+  width: 300px;
+  padding: 10px;
+  background-color:rgb(200, 247, 124);
+  border-radius: 50px;
+  box-shadow: rgb(250, 250, 247);
+  z-index: 1000;
+}
+
+#dictionary-container input,
+#dictionary-container button {
+  width: 100%;
+  margin-bottom: 5px;
+  padding: 3px;
+  font-size: 16px;
+  border-radius: 10px;
+}
+
+#result {
+  background: #fdfdfb;
+  padding: 5px;
+  border-radius: 10px;
+}
+nav {
+  display: flex;
+  gap: 20px;
+  margin: 10px;
+  padding: 5px;
+      position: fixed;
+      top: 50px;
+      right: 170px;
+      background: rgb(224, 245, 192);
+      backdrop-filter: blur(14px);
+      padding: 12px 24px;
+      border-radius: 12px;
+      display: flex;
+      gap: 20px;
+      font-weight: 600;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Courses.html">Courses</a>
+    <a href="About.html">About</a>
+   
+  </nav>
+  <div id="dictionary-container">
+    <h2> Dictionary</h2>
+    <input type="text" id="wordInput" placeholder="Enter a word..." />
+    <button onclick="lookupWord()">Search</button>
+    <div id="result"></div>
+  </div>
+  
+  
+  
+    <script>
+      async function lookupWord() {
+        const word = document.getElementById('wordInput').value.trim();
+        const resultDiv = document.getElementById('result');
+        if (!word) return resultDiv.innerHTML = "Please enter a word.";
+  
+        try {
+          const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`);
+          const data = await res.json();
+          if (data[0]) {
+            const meaning = data[0].meanings[0].definitions[0].definition;
+            resultDiv.innerHTML = `<strong>${word}</strong>: ${meaning}`;
+          } else {
+            resultDiv.innerHTML = "Word not found.";
+          }
+        } catch (err) {
+          resultDiv.innerHTML = "Error fetching definition. Try again later.";
+          console.error(err);
+        }
+      }
+    </script>
+  <div class="container">
+    <div class="header">
+      <img src="graduation-hat.png" alt="Sir_Eben_teaches Logo" class="logo">
+      <h1>COMPLIANT MATERIALS</h1>
+    </div>
+
+    <div class="section">
+      
+      <p>Compliant materials are those that can be easily shaped, bent, folded, or manipulated without breaking. They are essential in design, modeling, packaging, and textiles due to their flexibility and adaptability.</p>
+
+      <h3>Properties of Paper</h3>
+      <ul>
+        <li><strong>Flexibility:</strong> Ideal for folding, origami, and crafts.</li>
+        <li><strong>Lightweight:</strong> Easy to transport and handle.</li>
+        <li><strong>Smooth Surface:</strong> Suitable for writing, printing, and drawing.</li>
+        <li><strong>Porosity:</strong> Absorbs ink and paint effectively.</li>
+        <li><strong>Recyclability:</strong> Environmentally friendly and biodegradable.</li>
+        <li><strong>Opacity:</strong> Useful for privacy and layering in design.</li>
+        <li><strong>Cushioning:</strong> Crumpled paper can protect fragile items.</li>
+      </ul>
+
+      <h3>Properties of Cardboard</h3>
+      <ul>
+        <li><strong>Rigidity:</strong> Provides structure and support.</li>
+        <li><strong>Lightweight:</strong> Easy to stack and transport.</li>
+        <li><strong>Corrugation:</strong> Adds strength and shock absorption.</li>
+        <li><strong>Cuttable:</strong> Can be shaped with tools for models.</li>
+        <li><strong>Recyclable:</strong> Sustainable and reusable.</li>
+        <li><strong>Stackable:</strong> Maintains shape under pressure.</li>
+        <li><strong>Eco-Friendly:</strong> Made from renewable resources.</li>
+      </ul>
+
+      <h3>Properties of Fabric</h3>
+      <ul>
+        <li><strong>Flexibility:</strong> Conforms to shapes, ideal for clothing and upholstery.</li>
+        <li><strong>Softness:</strong> Comfortable for wear and touch.</li>
+        <li><strong>Porosity:</strong> Breathable and regulates temperature.</li>
+        <li><strong>Washability:</strong> Easy to clean and maintain.</li>
+        <li><strong>Durability:</strong> Withstands wear and tear.</li>
+        <li><strong>Opacity:</strong> Used for curtains and privacy.</li>
+        <li><strong>Elasticity:</strong> Allows stretch and movement in sportswear.</li>
+      </ul>
+
+      <h3>Applications</h3>
+      <ul>
+        <li><strong>Paper:</strong> Used in sketching, packaging, crafts, and cushioning.</li>
+        <li><strong>Cardboard:</strong> Ideal for packaging, model making, and storage.</li>
+        <li><strong>Fabric:</strong> Common in fashion, furniture covers, and soft toys.</li>
+      </ul>
+
+      <a href="CompliantBS8quiz.html" class="button" target="_blank"> Take a Quiz</a>
+    </div>
+
+    <div class="footer">
+      &copy; 2025 Sir_Eben_teaches | Empowering learners through creative materials
+    </div>
+  </div>
+</body>
+</html>

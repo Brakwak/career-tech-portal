@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sir_Eben_Teaches</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-overlay: rgba(255, 255, 255, 0.5);
+      --glass: rgba(255, 255, 255, 0.2);
+      --primary: #edeff3;
+      --primary-dark: #1e40af;
+      --text: #1e293b;
+      --text-light: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+      background-size: cover;
+      background-position: center;
+      animation: bgSlide 40s infinite;
+      transition: all 3s ease;
+    }
+
+    @keyframes bgSlide {
+      0%   { background-image: url('bg1.jpg'); }
+      25%  { background-image: url('bg2.jpg'); }
+      50%  { background-image: url('bg3.jpg'); }
+      75%  { background-image: url('bg4.jpg'); }
+      100% { background-image: url('bg5.jpg'); }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: var(--bg-overlay);
+      z-index: -1;
+    }
+
+    body.dark {
+      background: #1c1f26 !important;
+      color: var(--text-light);
+    }
+
+    nav {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      background: var(--glass);
+      padding: 10px 20px;
+      border-radius: 10px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      display: flex;
+      gap: 20px;
+      font-weight: 600;
+      z-index: 1;
+    }
+
+    nav a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: var(--primary-dark);
+    }
+
+    .logo-badge {
+      position: absolute;
+      top: -50px;
+      left: -4px;
+      z-index: 1;
+      padding: 6px;
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+    }
+
+    .logo-badge img {
+      width: 180px;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border-radius: 16px;
+      padding: 40px 30px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 24px;
+    }
+
+    .field {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: rgba(255,255,255,0.8);
+      font-size: 15px;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #fff;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      margin-top: -10px;
+    }
+
+    .dark-toggle {
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      background: var(--primary-dark);
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      background: #0f256e;
+    }
+
+    .switch {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .switch button {
+      background: none;
+      border: none;
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .credit {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 30px 20px;
+      }
+      .logo-badge {
+        top: 10px;
+        left: 10px;
+        width: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-badge">
+    <img src="graduation-hat.png" alt="Sir_Eben_Teaches Logo" />
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="Courses.html">Courses</a>
+  </nav>
+
+  <div class="container">
+    <div class="card" id="authCard">
+      <h2 id="formTitle">Welcome Back</h2>
+      <form id="authForm">
+        <div id="signupFields" style="display: none;">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Sir Ebenezer" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="ebenezerntiamoah35@gmail.com" required />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder=".........." required />
+        </div>
+
+        <div class="row">
+          <label><input type="checkbox" id="rememberMe" /> Remember Me</label>
+          <button type="button" class="dark-toggle" onclick="toggleDark()"></button>
+        </div>
+
+        <button type="submit">Submit</button>
+
+        <div class="switch" id="toggleLink">
+          New here? <button type="button" onclick="toggleMode()">Sign Up</button>
+        </div>
+
+        <div class="credit">Crafted with 💙 by Sir_Eben</div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const formTitle = document.getElementById("formTitle");
+    const signupFields = document.getElementById("signupFields");
+    const toggleLink = document.getElementById("toggleLink");
+    const authForm = document.getElementById("authForm");
+
+    let isLogin = true;
+
+    function toggleMode() {
+      isLogin = !isLogin;
+      formTitle.textContent = isLogin ? "Welcome Back" : "Create Account";
+      signupFields.style.display = isLogin ? "none" : "block";
+      toggleLink.innerHTML = isLogin
+        ? `New here? <button type="button" onclick="toggleMode()">Sign Up</button>`
+        : `Already have an account? <button type="button" onclick="toggleMode()">Log In</button>`;
+    }
+
+    function toggleDark() {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    }
+
+    authForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const user = {
+        name: isLogin ? null : document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value.trim(),
+        remember: document.getElementById("rememberMe").checked
+      };
+
+      console.log(isLogin ? "Logging in with:" : "Signing up with:", user);
+      alert(isLogin ? "Welcome
